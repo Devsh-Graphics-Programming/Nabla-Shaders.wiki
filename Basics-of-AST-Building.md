@@ -78,3 +78,23 @@ Expression Statement
 ```
 
 We need to actually "run" the function to compute the AST, and the function cannot be `constexpr` or `consteval` because of the reliance on that global var.
+
+# BONUS ROUND: Scoping
+
+We cannot actually record AST nodes' references to variables "by name" like so:
+```
+AssignMultiply("arg1",Constant(5))
+```
+
+Because we'd run into problems in this case
+```cpp
+float x = 3.f;
+{
+   float x = 2.f;
+   return x;
+}
+```
+
+Therefore each variable needs to store its own name inside itself when its constructor runs, but it also needs an UUID of some sort to be used as a handle for referencing.
+
+The variable would need to store its own name because no amount of Reflection in C++ could give you the original variable name of the argument that's being passed to a function (which is what an overloaded operator is). 
