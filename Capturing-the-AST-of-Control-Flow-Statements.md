@@ -207,3 +207,7 @@ private:
 
 }
 ```
+
+# Using a Clang Plugin
+
+Everything stays as is, no templating on function return type and types used within necessary.
